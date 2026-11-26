@@ -1,0 +1,34 @@
+Upstream source copyright lines (unmodified excerpts).
+
+cases/cases.go:
+// Copyright 2014 The Go Authors. All rights reserved.
+
+cases/fold.go:
+// Copyright 2016 The Go Authors. All rights reserved.
+
+cases/info.go:
+// Copyright 2015 The Go Authors. All rights reserved.
+
+cmd/gotext/common.go:
+// Copyright 2017 The Go Authors. All rights reserved.
+
+collate/build/builder.go:
+// Copyright 2012 The Go Authors. All rights reserved.
+
+collate/example_sort_test.go:
+// Copyright 2021 The Go Authors. All rights reserved.
+
+collate/index.go:
+// Copyright 2013 The Go Authors. All rights reserved.
+
+encoding/ianaindex/ascii.go:
+// Copyright 2019 The Go Authors. All rights reserved.
+
+internal/export/idna/conformance_test.go:
+// Copyright 2018 The Go Authors. All rights reserved.
+
+internal/export/unicode/gen.go:
+// Copyright 2009 The Go Authors. All rights reserved.
+
+unicode/norm/composition.go:
+// Copyright 2011 The Go Authors. All rights reserved.

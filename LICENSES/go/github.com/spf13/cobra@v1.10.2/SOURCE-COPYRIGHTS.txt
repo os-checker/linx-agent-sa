@@ -1,0 +1,4 @@
+Upstream source copyright lines (unmodified excerpts).
+
+active_help.go:
+// Copyright 2013-2023 The Cobra Authors

@@ -1,0 +1,7 @@
+Upstream source copyright lines (unmodified excerpts).
+
+bits.go:
+// Copyright 2014-2022 Ulrich Kunitz. All rights reserved.
+
+cmd/xb/copyright.go:
+// Copyright 2014-2025 Ulrich Kunitz. All rights reserved.

@@ -1,0 +1,37 @@
+schema_version: rule/v1
+id: rule.tool.dangerous-call
+version: v1
+status: formal
+title: Python 代码调用了高危执行入口
+category: tool.dangerous-call
+applies_to: [Artifact]
+severity: MEDIUM
+confidence: MEDIUM
+output_kind: finding
+operators: [all, in, eq]
+when:
+  all:
+    - fact: {type: Call, field: properties.api_identity}
+      op: in
+      value: [builtins.eval, builtins.exec, builtins.compile, os.system, subprocess.Popen, subprocess.run, subprocess.call, subprocess.check_call, subprocess.check_output]
+    - fact: {type: Call, field: properties.fact_level}
+      op: in
+      value: [observation, inference]
+cases:
+  - id: dynamic-code
+    when: {fact: {type: Call, field: properties.api_identity}, op: in, value: [builtins.eval, builtins.exec]}
+    severity: HIGH
+    confidence_by_argument_state: {static: HIGH, dynamic: MEDIUM}
+  - id: shell
+    when: {fact: {type: Call, field: properties.shell_execution}, op: eq, value: true}
+    severity_by_argument_state: {static: HIGH, dynamic: MEDIUM}
+    confidence_by_argument_state: {static: HIGH, dynamic: MEDIUM}
+  - id: direct-process
+    when: {fact: {type: Call, field: properties.api_identity}, op: in, value: [subprocess.Popen, subprocess.run, subprocess.call, subprocess.check_call, subprocess.check_output]}
+    severity: MEDIUM
+    confidence_by_argument_state: {static: HIGH, dynamic: MEDIUM}
+evidence:
+  min_count: 1
+  roles: [call-location, api-identity, arguments]
+  require_locatable: true
+remediation: 核对可执行文件与参数的来源；若使用 shell 或字符串命令，改用参数数组并关闭 shell；对可控输入实施允许列表校验，避免不可信内容进入 eval/exec。

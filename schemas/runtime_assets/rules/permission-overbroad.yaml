@@ -1,0 +1,34 @@
+schema_version: rule/v1
+id: rule.permission.overbroad
+version: v1
+status: formal
+title: 制品声明或推断了过宽权限
+category: permission.overbroad
+applies_to: [Artifact]
+severity: MEDIUM
+confidence: MEDIUM
+output_kind: finding
+operators: [all, in, eq]
+when:
+  all:
+    - fact: {type: Permission, field: properties.policy_tag}
+      op: in
+      value: [command:any, host:control, container:control, filesystem:write:any, filesystem:read:sensitive-glob, network:connect:any]
+cases:
+  - id: critical-control
+    when: {fact: {type: Permission, field: properties.policy_tag}, op: in, value: [command:any, host:control, container:control]}
+    severity: HIGH
+    confidence_by_fact_level: {observation: HIGH, inference: MEDIUM}
+  - id: sensitive-files
+    when: {fact: {type: Permission, field: properties.policy_tag}, op: in, value: [filesystem:write:any, filesystem:read:sensitive-glob]}
+    severity_by_fact_level: {observation: HIGH, inference: MEDIUM}
+    confidence_by_fact_level: {observation: HIGH, inference: MEDIUM}
+  - id: broad-network
+    when: {fact: {type: Permission, field: properties.policy_tag}, op: eq, value: network:connect:any}
+    severity_by_fact_level: {observation: MEDIUM, inference: LOW}
+    confidence_by_fact_level: {observation: HIGH, inference: MEDIUM}
+evidence:
+  min_count: 1
+  roles: [permission, profile]
+  require_locatable: true
+remediation: 收敛到实际需要的路径、命令、端点和操作；拆分高权限能力并默认关闭。

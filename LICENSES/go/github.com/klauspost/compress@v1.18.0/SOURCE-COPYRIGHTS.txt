@@ -1,0 +1,73 @@
+Upstream source copyright lines (unmodified excerpts).
+
+dict/builder.go:
+// Copyright 2023+ Klaus Post. All rights reserved.
+
+flate/deflate.go:
+// Copyright 2009 The Go Authors. All rights reserved.
+
+flate/dict_decoder.go:
+// Copyright 2016 The Go Authors. All rights reserved.
+
+flate/fast_encoder.go:
+// Copyright 2011 The Snappy-Go Authors. All rights reserved.
+
+flate/inflate_test.go:
+// Copyright 2014 The Go Authors. All rights reserved.
+
+flate/matchlen_generic.go:
+// Copyright 2019+ Klaus Post. All rights reserved.
+
+flate/reader_test.go:
+// Copyright 2012 The Go Authors. All rights reserved.
+
+fse/bitreader.go:
+// Copyright 2018 Klaus Post. All rights reserved.
+
+gzhttp/asserts_test.go:
+// Copyright (c) 2021 Klaus Post. All rights reserved.
+
+gzip/gzip.go:
+// Copyright 2010 The Go Authors. All rights reserved.
+
+internal/fuzz/helpers.go:
+// Copyright (c) 2024+ Klaus Post. All rights reserved.
+
+internal/godebug/godebug.go:
+// Copyright 2021 The Go Authors. All rights reserved.
+
+internal/race/norace.go:
+// Copyright 2015 The Go Authors. All rights reserved.
+
+internal/snapref/decode_other.go:
+// Copyright 2016 The Snappy-Go Authors. All rights reserved.
+
+ossfuzz/cmd/setup_dicts.go:
+// Copyright 2023 Google LLC
+
+s2/cmd/internal/readahead/reader.go:
+// Copyright (c) 2015 Klaus Post, released under MIT License. See LICENSE file.
+
+s2/dict.go:
+// Copyright (c) 2022+ Klaus Post. All rights reserved.
+
+s2/dict_test.go:
+// Copyright (c) 2023+ Klaus Post. All rights reserved.
+
+s2/lz4convert.go:
+// Copyright (c) 2022 Klaus Post. All rights reserved.
+
+s2/lz4sconvert_test.go:
+// Copyright (c) 2023 Klaus Post. All rights reserved.
+
+s2/reader.go:
+// Copyright (c) 2019+ Klaus Post. All rights reserved.
+
+zip/internal/obscuretestdata/obscuretestdata.go:
+// Copyright 2019 The Go Authors. All rights reserved.
+
+zip/writer.go:
+// Copyright 2011 The Go Authors. All rights reserved.
+
+zstd/decodeheader.go:
+// Copyright 2020+ Klaus Post. All rights reserved.

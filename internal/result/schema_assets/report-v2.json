@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://linx.example/schemas/report-v2.json",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "job",
+    "artifact_profiles",
+    "findings",
+    "previews",
+    "summary",
+    "ai_insights",
+    "diagnostics",
+    "provenance",
+    "canonical_digest"
+  ],
+  "properties": {
+    "schema_version": {"const": "report.json/v2"},
+    "job": {
+      "type": "object",
+      "required": ["id", "status", "artifact_type", "scan_object", "input_digest", "platform"],
+      "properties": {
+        "id": {"$ref": "report-v1.json#/properties/job/properties/id"},
+        "status": {"$ref": "report-v1.json#/properties/job/properties/status"},
+        "artifact_type": {"enum": ["Agent", "Skill", "MCP"]},
+        "scan_object": {"$ref": "report-v1.json#/properties/job/properties/scan_object"},
+        "input_digest": {"$ref": "report-v1.json#/properties/job/properties/input_digest"},
+        "platform": {"$ref": "report-v1.json#/properties/job/properties/platform"},
+        "started_at": {"$ref": "report-v1.json#/properties/job/properties/started_at"},
+        "completed_at": {"$ref": "report-v1.json#/properties/job/properties/completed_at"},
+        "duration_ms": {"$ref": "report-v1.json#/properties/job/properties/duration_ms"}
+      },
+      "additionalProperties": false
+    },
+    "artifact_profiles": {"$ref": "report-v1.json#/properties/artifact_profiles"},
+    "permission_inventory": {"$ref": "#/$defs/permission_inventory"},
+    "dependency_inventory": {"$ref": "#/$defs/dependency_inventory"},
+    "findings": {"$ref": "report-v1.json#/properties/findings"},
+    "previews": {"$ref": "report-v1.json#/properties/previews"},
+    "summary": {"$ref": "report-v1.json#/properties/summary"},
+    "ai_insights": {"$ref": "report-v1.json#/properties/ai_insights"},
+    "diagnostics": {"$ref": "report-v1.json#/properties/diagnostics"},
+    "provenance": {"$ref": "report-v1.json#/properties/provenance"},
+    "canonical_digest": {"$ref": "report-v1.json#/properties/canonical_digest"},
+    "vulnerability_aggregation": {"$ref": "report-v1.json#/properties/vulnerability_aggregation"}
+  },
+  "$defs": {
+    "dependency_inventory": {
+      "type": "object",
+      "required": ["version", "items"],
+      "properties": {
+        "version": {"const": "dependency.inventory/v1"},
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "ecosystem", "normalized_name", "exact_version", "purl", "artifact_id", "owner_node_id", "source", "location", "evidence"],
+            "properties": {
+              "id": {"type": "string", "pattern": "^node:[a-f0-9]{64}$"},
+              "ecosystem": {"enum": ["PyPI", "npm"]},
+              "normalized_name": {"type": "string", "minLength": 1},
+              "exact_version": {"type": "string", "minLength": 1},
+              "purl": {"type": "string", "minLength": 1},
+              "artifact_id": {"type": "string", "minLength": 1},
+              "owner_node_id": {"type": "string", "pattern": "^node:[a-f0-9]{64}$"},
+              "source": {
+                "type": "object",
+                "required": ["uri", "pointer", "direct", "manifest", "parser_version"],
+                "properties": {
+                  "uri": {"type": "string", "minLength": 1},
+                  "pointer": {"type": "string"},
+                  "line": {"type": "integer", "minimum": 1},
+                  "direct": {"type": "boolean"},
+                  "manifest": {"type": "string", "minLength": 1},
+                  "parser_version": {"type": "string", "minLength": 1}
+                },
+                "additionalProperties": false
+              },
+              "location": {"$ref": "contract-bundle-v1.json#/$defs/location"},
+              "evidence": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": ["id", "uri", "location", "preview"],
+                  "properties": {
+                    "id": {"type": "string", "minLength": 1},
+                    "uri": {"type": "string", "minLength": 1},
+                    "location": {"$ref": "contract-bundle-v1.json#/$defs/location"},
+                    "preview": {"type": "string"}
+                  },
+                  "additionalProperties": false
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "permission_inventory": {
+      "type": "object",
+      "required": ["version", "items"],
+      "properties": {
+        "version": {"const": "permission.inventory/v1"},
+        "items": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": ["kind", "status", "groups"],
+            "properties": {
+              "kind": {"enum": ["file_read", "file_write_delete", "command_execution", "network_access"]},
+              "status": {"enum": ["empty", "identified"]},
+              "groups": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["capability", "source_type", "scope", "artifact_id", "records", "evidence"],
+                  "properties": {
+                    "capability": {"type": "string", "minLength": 1},
+                    "source_type": {"enum": ["明确声明", "代码使用迹象"]},
+                    "scope": {"type": "string", "minLength": 1},
+                    "artifact_id": {"type": "string", "minLength": 1},
+                    "records": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "object",
+                        "required": ["fact_id", "evidence_ids"],
+                        "properties": {
+                          "fact_id": {"type": "string", "minLength": 1},
+                          "evidence_ids": {"type": "array", "items": {"type": "string", "minLength": 1}}
+                        },
+                        "additionalProperties": false
+                      }
+                    },
+                    "evidence": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": ["id", "uri", "location", "preview"],
+                        "properties": {
+                          "id": {"type": "string", "minLength": 1},
+                          "uri": {"type": "string", "minLength": 1},
+                          "location": {"$ref": "contract-bundle-v1.json#/$defs/location"},
+                          "preview": {"type": "string"}
+                        },
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

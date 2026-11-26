@@ -1,0 +1,15 @@
+pack_id: default.default
+version: v1.1
+schema_version: rule-pack/v1
+engine_range: ">=1.1.0 <2.0.0"
+rule_files:
+  - rules/dangerous-call.yaml
+  - rules/dependency-osv.yaml
+  - rules/permission-overbroad.yaml
+  - rules/sensitive-disclosure.yaml
+  - rules/sensitive-egress-local.yaml
+  - rules/download-shell.yaml
+  - rules/instruction-override.yaml
+  - rules/credential-exfiltration.yaml
+generated_at: "2026-10-22T00:00:00Z"
+digest: "25c020521084a687d09f77866d3e08577c3cedd7f9d5cbd6a7dc4d4248500286"

@@ -1,0 +1,663 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://linx.example/schemas/report-v1.json",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "job",
+    "artifact_profiles",
+    "findings",
+    "previews",
+    "summary",
+    "ai_insights",
+    "diagnostics",
+    "provenance",
+    "canonical_digest"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "report.json/v1"
+    },
+    "job": {
+      "type": "object",
+      "required": [
+        "id",
+        "status",
+        "scan_object",
+        "input_digest",
+        "platform"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "SUCCEEDED",
+            "PARTIAL"
+          ]
+        },
+        "scan_object": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "^[^\\x00-\\x1F\\x7F-\\x9F]+$"
+        },
+        "input_digest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "platform": {
+          "type": "string"
+        },
+        "started_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "completed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "duration_ms": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "artifact_profiles": {
+      "type": "array",
+      "items": {
+        "$ref": "contract-bundle-v1.json#/$defs/artifact_profile"
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "contract-bundle-v1.json#/$defs/finding"
+      }
+    },
+    "previews": {
+      "type": "array",
+      "items": {
+        "$ref": "contract-bundle-v1.json#/$defs/preview"
+      }
+    },
+    "summary": {
+      "$ref": "#/$defs/summary"
+    },
+    "ai_insights": {
+      "type": "array",
+      "items": {
+        "$ref": "contract-bundle-v1.json#/$defs/ai_insight"
+      }
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "$ref": "contract-bundle-v1.json#/$defs/diagnostic"
+      }
+    },
+    "provenance": {
+      "$ref": "#/$defs/provenance"
+    },
+    "canonical_digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "vulnerability_aggregation": {
+      "$ref": "#/$defs/vulnerability_aggregation"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "nonnegative_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "severity_counts": {
+      "type": "object",
+      "required": [
+        "CRITICAL",
+        "HIGH",
+        "MEDIUM",
+        "LOW",
+        "UNKNOWN"
+      ],
+      "properties": {
+        "CRITICAL": {
+          "$ref": "#/$defs/nonnegative_count"
+        },
+        "HIGH": {
+          "$ref": "#/$defs/nonnegative_count"
+        },
+        "MEDIUM": {
+          "$ref": "#/$defs/nonnegative_count"
+        },
+        "LOW": {
+          "$ref": "#/$defs/nonnegative_count"
+        },
+        "UNKNOWN": {
+          "$ref": "#/$defs/nonnegative_count"
+        }
+      },
+      "additionalProperties": false
+    },
+    "named_counts": {
+      "type": "object",
+      "propertyNames": {
+        "minLength": 1,
+        "maxLength": 256
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/nonnegative_count"
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "job_status",
+        "counts",
+        "highest_severity",
+        "fail_on_triggered",
+        "partial_reasons"
+      ],
+      "properties": {
+        "job_status": {
+          "enum": [
+            "SUCCEEDED",
+            "PARTIAL"
+          ]
+        },
+        "counts": {
+          "type": "object",
+          "required": [
+            "findings",
+            "previews",
+            "ai_insights",
+            "diagnostics",
+            "by_severity",
+            "by_category",
+            "by_artifact"
+          ],
+          "properties": {
+            "findings": {
+              "$ref": "#/$defs/nonnegative_count"
+            },
+            "previews": {
+              "$ref": "#/$defs/nonnegative_count"
+            },
+            "ai_insights": {
+              "$ref": "#/$defs/nonnegative_count"
+            },
+            "diagnostics": {
+              "$ref": "#/$defs/nonnegative_count"
+            },
+            "by_severity": {
+              "$ref": "#/$defs/severity_counts"
+            },
+            "by_category": {
+              "$ref": "#/$defs/named_counts"
+            },
+            "by_artifact": {
+              "$ref": "#/$defs/named_counts"
+            }
+          },
+          "additionalProperties": false
+        },
+        "highest_severity": {
+          "$ref": "contract-bundle-v1.json#/$defs/severity",
+          "description": "UNKNOWN when findings is zero; otherwise the highest formal Finding severity."
+        },
+        "fail_on_triggered": {
+          "type": "boolean"
+        },
+        "partial_reasons": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "ai_only_partial_reasons": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Frozen subset of partial_reasons caused only by AI capability failures; excluded from the base canonical projection."
+        }
+      },
+      "additionalProperties": false
+    },
+    "ruleset": {
+      "type": "object",
+      "required": [
+        "digest",
+        "packs"
+      ],
+      "properties": {
+        "digest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "packs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "pack_id",
+              "version",
+              "source_kind",
+              "schema_version",
+              "engine_range",
+              "digest",
+              "rules"
+            ],
+            "properties": {
+              "pack_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "version": {
+                "type": "string",
+                "minLength": 1
+              },
+              "digest": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "source_kind": {
+                "enum": [
+                  "default",
+                  "config",
+                  "cli"
+                ]
+              },
+              "schema_version": {
+                "const": "rule-pack/v1"
+              },
+              "engine_range": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "rules": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "rule_id",
+                    "version",
+                    "source_path",
+                    "digest",
+                    "output_kind"
+                  ],
+                  "properties": {
+                    "rule_id": {
+                      "type": "string",
+                      "pattern": "^rule\\.[a-z0-9][a-z0-9._-]{1,126}$"
+                    },
+                    "version": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "source_path": {
+                      "type": "string",
+                      "pattern": "^rules/[A-Za-z0-9._-]+\\.yaml$"
+                    },
+                    "digest": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "output_kind": {
+                      "enum": [
+                        "finding",
+                        "preview"
+                      ]
+                    },
+                    "case_output_kinds": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "finding",
+                          "preview"
+                        ]
+                      },
+                      "minItems": 1,
+                      "uniqueItems": true
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false,
+      "$comment": "Pack uniqueness by (pack_id, version, digest) and rule uniqueness by (rule_id, version) are semantic ContractValidator checks."
+    },
+    "capability": {
+      "type": "object",
+      "required": [
+        "id",
+        "version",
+        "api_version",
+        "config_schema_digest"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "api_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "config_schema_digest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "parser": {
+      "type": "object",
+      "required": [
+        "language",
+        "implementation",
+        "version",
+        "grammar_digest"
+      ],
+      "properties": {
+        "language": {
+          "type": "string",
+          "minLength": 1
+        },
+        "implementation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "grammar_digest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "dataset": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "dataset_id",
+            "schema_version",
+            "digest",
+            "ecosystems"
+          ],
+          "properties": {
+            "dataset_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "schema_version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "digest": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "ecosystems": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "PyPI",
+                  "npm"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "unavailable",
+            "ecosystems"
+          ],
+          "properties": {
+            "unavailable": {
+              "const": true
+            },
+            "ecosystems": {
+              "type": "array",
+              "maxItems": 0
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "ai_provenance": {
+      "type": "object",
+      "required": [
+        "enabled"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "provider": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prompt_template_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "response_count": {
+          "$ref": "#/$defs/nonnegative_count"
+        },
+        "capability_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "skill_prompt_template_version": {
+          "const": "m-ai.skill/v1"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "enabled": {
+                "const": true
+              }
+            },
+            "required": [
+              "enabled"
+            ]
+          },
+          "then": {
+            "required": [
+              "provider",
+              "model",
+              "prompt_template_version",
+              "response_count"
+            ]
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "semantic_config_digest",
+        "ruleset",
+        "capabilities",
+        "parser",
+        "dataset"
+      ],
+      "properties": {
+        "semantic_config_digest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "ruleset": {
+          "$ref": "#/$defs/ruleset"
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/capability"
+          },
+          "uniqueItems": true,
+          "$comment": "Capability IDs must be unique; enforced by ContractValidator."
+        },
+        "parser": {
+          "$ref": "#/$defs/parser"
+        },
+        "dataset": {
+          "$ref": "#/$defs/dataset"
+        },
+        "ai": {
+          "$ref": "#/$defs/ai_provenance"
+        },
+        "tool": {
+          "type": "object",
+          "required": [
+            "version"
+          ],
+          "properties": {
+            "version": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "vulnerability_aggregation": {
+      "type": "object",
+      "required": [
+        "advisory_hits",
+        "alias_groups",
+        "groups",
+        "unmapped_finding_ids"
+      ],
+      "properties": {
+        "advisory_hits": {
+          "$ref": "#/$defs/nonnegative_count"
+        },
+        "alias_groups": {
+          "$ref": "#/$defs/nonnegative_count"
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/vulnerability_group"
+          }
+        },
+        "unmapped_finding_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "vulnerability_group": {
+      "type": "object",
+      "required": [
+        "id",
+        "dependency_id",
+        "package",
+        "version",
+        "advisories",
+        "aliases"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dependency_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "package": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "advisories": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "finding_id",
+              "osv_id"
+            ],
+            "properties": {
+              "finding_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "osv_id": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

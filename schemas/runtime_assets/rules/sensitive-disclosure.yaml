@@ -1,0 +1,23 @@
+schema_version: rule/v1
+id: rule.secret.embedded
+version: v1
+status: formal
+title: 代码或配置中存在硬编码敏感材料
+category: secret.embedded
+applies_to: [Artifact]
+severity: HIGH
+confidence: HIGH
+output_kind: finding
+operators: [all, in, eq]
+when:
+  all:
+    - fact: {type: SensitiveMaterial, field: properties.kind}
+      op: in
+      value: [private-key, cloud-access-key, api-token, password, generic-credential]
+    - fact: {type: SensitiveMaterial, field: properties.placeholder}
+      op: eq
+      value: false
+severity_by_fact_level: {observation: HIGH, inference: MEDIUM}
+confidence_by_fact_level: {observation: HIGH, inference: MEDIUM}
+evidence: {min_count: 1, roles: [definition], require_locatable: true}
+remediation: 删除硬编码值，改用环境变量或秘密管理引用，并轮换已经暴露的凭据。

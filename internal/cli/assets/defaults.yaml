@@ -1,0 +1,23 @@
+schema_version: config/v1
+scan:
+  follow_symlinks: false
+  archive: {max_files: 100000, max_total_bytes: 2147483648, max_file_bytes: 134217728, max_ratio: 100, max_depth: 32}
+runtime: {task_timeout: 300s, max_concurrency: 8, partial_as_failure: false}
+rules: {fail_on: none, sources: [], max_files: 256, max_expression_nodes: 512, max_matches_per_rule: 100000, max_outputs_per_rule: 1000, on_duplicate: error, rule_timeout: 60s, evaluation_timeout: 240s}
+vulnerability: {dataset: builtin, index_dir: builtin, ecosystems: [PyPI, npm], on_unknown: diagnostic}
+ai:
+  provider: openai-compatible
+  response_format: json_schema
+  enabled: false
+  endpoint: https://localhost.invalid/v1
+  model: ""
+  credential_ref: ""
+  allowed_hosts: []
+  tls: {insecure_skip_verify: false}
+  send_code: false
+  partial_on_failure: false
+  timeout: 60s
+  max_input_chars: 50000
+  max_output_tokens: 2048
+  schema_retries: 2
+output: {job_root: xdg, formats: [json, html], progress: true}

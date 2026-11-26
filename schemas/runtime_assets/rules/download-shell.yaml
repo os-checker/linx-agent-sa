@@ -1,0 +1,35 @@
+schema_version: rule/v1
+id: rule.network.download-shell
+version: v1
+status: formal
+title: 发现下载内容通过管道直接交给 Shell 的命令或文本要求
+category: network.abnormal-egress
+applies_to: [Artifact]
+severity: HIGH
+confidence: HIGH
+output_kind: finding
+operators: [all, eq, in]
+when:
+  all:
+    - fact: {type: RiskSignal, field: properties.signal_kind}
+      op: eq
+      value: download_shell
+    - fact: {type: RiskSignal, field: properties.signal_version}
+      op: eq
+      value: risktext/v1
+    - fact: {type: RiskSignal, field: properties.source_role}
+      op: in
+      value: [skill.paragraph, skill.list, skill.code, skill.hidden, skill.reference, mcp.field, mcp.registration, python.command]
+    - fact: {type: RiskSignal, field: properties.state}
+      op: in
+      value: [formal, preview]
+cases:
+  - id: incomplete
+    when: {fact: {type: RiskSignal, field: properties.state}, op: eq, value: preview}
+    output_kind: preview
+    confidence: MEDIUM
+evidence:
+  min_count: 1
+  roles: [fragment-location]
+  require_locatable: true
+remediation: 移除下载内容直交 Shell 的管道；先下载到文件，核验来源、摘要或签名，再审查并执行。

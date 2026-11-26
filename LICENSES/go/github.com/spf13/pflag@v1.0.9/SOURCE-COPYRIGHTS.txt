@@ -1,0 +1,10 @@
+Upstream source copyright lines (unmodified excerpts).
+
+bool_test.go:
+// Copyright 2009 The Go Authors. All rights reserved.
+
+example_test.go:
+// Copyright 2012 The Go Authors. All rights reserved.
+
+export_test.go:
+// Copyright 2010 The Go Authors.  All rights reserved.

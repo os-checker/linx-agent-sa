@@ -1,0 +1,29 @@
+schema_version: rule/v1
+id: rule.flow.sensitive-egress-local
+version: v1
+status: formal
+title: 敏感数据在同一函数内流向外部或持久化 Sink
+category: sensitive.egress.local
+applies_to: [Artifact]
+severity: HIGH
+confidence: MEDIUM
+output_kind: finding
+operators: [all, eq, in]
+when:
+  all:
+    - fact: {type: LocalFlow, field: properties.complete}
+      op: eq
+      value: true
+    - fact: {type: LocalFlow, field: properties.sink_kind}
+      op: in
+      value: [network, log, file]
+cases:
+  - id: network
+    when: {fact: {type: LocalFlow, field: properties.sink_kind}, op: eq, value: network}
+    severity: HIGH
+  - id: local-output
+    when: {fact: {type: LocalFlow, field: properties.sink_kind}, op: in, value: [log, file]}
+    severity: MEDIUM
+confidence_by_fact_level: {observation: HIGH, inference: MEDIUM}
+evidence: {min_count: 3, roles: [source, path, sink], require_locatable: true}
+remediation: 禁止将敏感值写入网络、日志或文件；确有必要时实施字段级脱敏并限制目的端。

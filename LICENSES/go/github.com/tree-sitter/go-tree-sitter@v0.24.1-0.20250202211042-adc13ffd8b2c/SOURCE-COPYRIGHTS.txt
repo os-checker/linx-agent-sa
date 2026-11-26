@@ -1,0 +1,7 @@
+Upstream source copyright lines (unmodified excerpts).
+
+src/unicode/umachine.h:
+*   Copyright (C) 1999-2015, International Business Machines
+
+src/unicode/utf16.h:
+*   Copyright (C) 1999-2012, International Business Machines

@@ -1,0 +1,22 @@
+schema_version: rule/v1
+id: rule.dependency.osv-affected
+version: v1
+status: formal
+title: 依赖准确版本命中已知漏洞
+category: dependency.vulnerability
+applies_to: [Artifact]
+severity: UNKNOWN
+confidence: HIGH
+output_kind: finding
+operators: [all, eq]
+when:
+  all:
+    - fact: {type: VulnerabilityMatch, field: properties.match_status}
+      op: eq
+      value: AFFECTED
+severity_from: properties.effective_severity
+evidence:
+  min_count: 2
+  roles: [dependency-location, vulnerability-match]
+  require_locatable: true
+remediation: 升级到明确不受影响的版本或移除依赖；没有明确修复版本时执行人工风险评估。

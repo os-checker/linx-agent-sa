@@ -1,0 +1,354 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://linx.example/schemas/config-v1.json",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "scan",
+    "runtime",
+    "rules",
+    "vulnerability",
+    "ai",
+    "output"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "config/v1"
+    },
+    "scan": {
+      "type": "object",
+      "required": [
+        "follow_symlinks",
+        "archive"
+      ],
+      "properties": {
+        "follow_symlinks": {
+          "const": false
+        },
+        "archive": {
+          "type": "object",
+          "required": [
+            "max_files",
+            "max_total_bytes",
+            "max_file_bytes",
+            "max_ratio",
+            "max_depth"
+          ],
+          "properties": {
+            "max_files": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100000
+            },
+            "max_total_bytes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483648
+            },
+            "max_file_bytes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 134217728
+            },
+            "max_ratio": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "max_depth": {
+              "description": "Maximum relative path depth (root entry is 0); nested archive files are not recursively expanded.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 128
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "runtime": {
+      "type": "object",
+      "required": [
+        "task_timeout",
+        "max_concurrency",
+        "partial_as_failure"
+      ],
+      "properties": {
+        "task_timeout": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*(ms|s|m)$"
+        },
+        "max_concurrency": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "partial_as_failure": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "rules": {
+      "type": "object",
+      "required": [
+        "fail_on",
+        "sources",
+        "max_files",
+        "max_expression_nodes",
+        "max_matches_per_rule",
+        "max_outputs_per_rule",
+        "on_duplicate"
+      ],
+      "properties": {
+        "fail_on": {
+          "enum": [
+            "none",
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "type": "string"
+          }
+        },
+        "max_files": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 256
+        },
+        "max_expression_nodes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 512
+        },
+        "max_matches_per_rule": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "max_outputs_per_rule": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "on_duplicate": {
+          "const": "error"
+        },
+        "rule_timeout": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*(ms|s|m)$"
+        },
+        "evaluation_timeout": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*(ms|s|m)$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "vulnerability": {
+      "type": "object",
+      "required": [
+        "dataset",
+        "index_dir",
+        "ecosystems",
+        "on_unknown"
+      ],
+      "properties": {
+        "dataset": {
+          "type": "string"
+        },
+        "index_dir": {
+          "type": "string"
+        },
+        "ecosystems": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "PyPI",
+              "npm"
+            ]
+          }
+        },
+        "on_unknown": {
+          "const": "diagnostic"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ai": {
+      "type": "object",
+      "required": [
+        "provider",
+        "enabled",
+        "endpoint",
+        "model",
+        "credential_ref",
+        "allowed_hosts",
+        "tls",
+        "send_code",
+        "partial_on_failure",
+        "timeout",
+        "max_input_chars",
+        "max_output_tokens",
+        "schema_retries"
+      ],
+      "properties": {
+        "provider": {
+          "const": "openai-compatible"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "endpoint": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "model": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "credential_ref": {
+          "oneOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "string",
+              "pattern": "^(env|file):.+",
+              "maxLength": 512
+            }
+          ]
+        },
+        "allowed_hosts": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "format": "hostname"
+          }
+        },
+        "tls": {
+          "type": "object",
+          "required": [
+            "insecure_skip_verify"
+          ],
+          "properties": {
+            "insecure_skip_verify": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        "send_code": {
+          "type": "boolean"
+        },
+        "partial_on_failure": {
+          "type": "boolean"
+        },
+        "timeout": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*(ms|s|m|h)$"
+        },
+        "max_input_chars": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200000
+        },
+        "max_output_tokens": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8192
+        },
+        "schema_retries": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5,
+          "default": 2
+        },
+        "response_format": {
+          "type": "string",
+          "enum": [
+            "json_schema",
+            "json_object"
+          ],
+          "default": "json_schema"
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "enabled": {
+                "const": true
+              }
+            },
+            "required": [
+              "enabled"
+            ]
+          },
+          "then": {
+            "properties": {
+              "model": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "credential_ref": {
+                "type": "string",
+                "pattern": "^(env|file):.+",
+                "maxLength": 512
+              },
+              "allowed_hosts": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "format": "hostname"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "output": {
+      "type": "object",
+      "required": [
+        "job_root",
+        "formats",
+        "progress"
+      ],
+      "properties": {
+        "job_root": {
+          "type": "string"
+        },
+        "formats": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "json",
+              "html"
+            ]
+          }
+        },
+        "progress": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

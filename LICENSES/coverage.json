@@ -1,0 +1,2121 @@
+{
+  "schema_version": 1,
+  "project": "linx-agent-sa",
+  "copyright": "Copyright (c) 2026 Linx Software, Inc.",
+  "license": "MulanPSL-2.0",
+  "scope": "All files in this source package. Project-owned materials use MulanPSL-2.0; third-party license texts retain their original terms.",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "comment_style": "hash",
+      "reason": "Project Git metadata with full header; two exact upstream license paths retain original blank-at-EOF whitespace."
+    },
+    {
+      "path": ".gitignore",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "hash"
+    },
+    {
+      "path": "LICENSE",
+      "license": "MulanPSL-2.0",
+      "treatment": "unmodified-license-text",
+      "reason": "Full bilingual project license, reproduced without modifying its terms or assigning the license text to Linx."
+    },
+    {
+      "path": "LICENSES/README.md",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "comment_style": "html",
+      "reason": "Original project license documentation; full notice in an HTML comment."
+    },
+    {
+      "path": "LICENSES/components.json",
+      "license": "MulanPSL-2.0",
+      "treatment": "root-license",
+      "reason": "Original machine-readable project license metadata; valid JSON without comments."
+    },
+    {
+      "path": "LICENSES/coverage.json",
+      "license": "MulanPSL-2.0",
+      "treatment": "root-license",
+      "reason": "Original machine-readable project license metadata; valid JSON without comments."
+    },
+    {
+      "path": "LICENSES/data-and-system/Apache-2.0.txt",
+      "license": "Apache-2.0",
+      "treatment": "unmodified-license-text",
+      "reason": "Complete standard license text for separately governed data/system components; does not imply those materials are bundled."
+    },
+    {
+      "path": "LICENSES/data-and-system/CC-BY-4.0.txt",
+      "license": "CC-BY-4.0",
+      "treatment": "unmodified-license-text",
+      "reason": "Complete standard license text for separately governed data/system components; does not imply those materials are bundled."
+    },
+    {
+      "path": "LICENSES/data-and-system/CC-BY-NC-ND-4.0.txt",
+      "license": "CC-BY-NC-ND-4.0",
+      "treatment": "unmodified-license-text",
+      "reason": "Complete standard license text for separately governed data/system components; does not imply those materials are bundled."
+    },
+    {
+      "path": "LICENSES/data-and-system/CC-BY-SA-4.0.txt",
+      "license": "CC-BY-SA-4.0",
+      "treatment": "unmodified-license-text",
+      "reason": "Complete standard license text for separately governed data/system components; does not imply those materials are bundled."
+    },
+    {
+      "path": "LICENSES/data-and-system/LGPL-2.1-or-later.txt",
+      "license": "LGPL-2.1-or-later",
+      "treatment": "unmodified-license-text",
+      "reason": "Complete standard license text for separately governed data/system components; does not imply those materials are bundled."
+    },
+    {
+      "path": "LICENSES/data-and-system/Zig-LICENSE.txt",
+      "license": "MIT",
+      "treatment": "upstream-unmodified",
+      "reason": "Original toolchain copyright and license text preserved byte-for-byte."
+    },
+    {
+      "path": "LICENSES/data-and-system/musl-COPYRIGHT.txt",
+      "license": "MIT; additional per-file notices as stated in the original text",
+      "treatment": "upstream-unmodified",
+      "reason": "Original toolchain copyright and license text preserved byte-for-byte."
+    },
+    {
+      "path": "LICENSES/go/github.com/inconshreveable/mousetrap@v1.1.0/LICENSE",
+      "license": "Apache-2.0",
+      "component": "github.com/inconshreveable/mousetrap",
+      "treatment": "upstream-license-unmodified",
+      "reason": "Original upstream license or notice retained verbatim; no Linx copyright header or relicensing."
+    },
+    {
+      "path": "LICENSES/go/github.com/klauspost/compress@v1.18.0/LICENSE",
+      "license": "BSD-3-Clause; per-file MIT and Apache-2.0 notices retained",
+      "component": "github.com/klauspost/compress",
+      "treatment": "upstream-license-unmodified",
+      "reason": "Original upstream license or notice retained verbatim; no Linx copyright header or relicensing."
+    },
+    {
+      "path": "LICENSES/go/github.com/klauspost/compress@v1.18.0/SOURCE-COPYRIGHTS.txt",
+      "license": "BSD-3-Clause; per-file MIT and Apache-2.0 notices retained",
+      "component": "github.com/klauspost/compress",
+      "treatment": "upstream-copyright-excerpt",
+      "reason": "Verbatim, attributed upstream copyright excerpt; no Linx ownership claim."
+    },
+    {
+      "path": "LICENSES/go/github.com/klauspost/compress@v1.18.0/gzhttp/LICENSE",
+      "license": "BSD-3-Clause; per-file MIT and Apache-2.0 notices retained",
+      "component": "github.com/klauspost/compress",
+      "treatment": "upstream-license-unmodified",
+      "reason": "Original upstream license or notice retained verbatim; no Linx copyright header or relicensing."
+    },
+    {
+      "path": "LICENSES/go/github.com/klauspost/compress@v1.18.0/internal/lz4ref/LICENSE",
+      "license": "BSD-3-Clause; per-file MIT and Apache-2.0 notices retained",
+      "component": "github.com/klauspost/compress",
+      "treatment": "upstream-license-unmodified",
+      "reason": "Original upstream license or notice retained verbatim; no Linx copyright header or relicensing."
+    },
+    {
+      "path": "LICENSES/go/github.com/klauspost/compress@v1.18.0/internal/snapref/LICENSE",
+      "license": "BSD-3-Clause; per-file MIT and Apache-2.0 notices retained",
+      "component": "github.com/klauspost/compress",
+      "treatment": "upstream-license-unmodified",
+      "reason": "Original upstream license or notice retained verbatim; no Linx copyright header or relicensing."
+    },
+    {
+      "path": "LICENSES/go/github.com/klauspost/compress@v1.18.0/s2/LICENSE",
+      "license": "BSD-3-Clause; per-file MIT and Apache-2.0 notices retained",
+      "component": "github.com/klauspost/compress",
+      "treatment": "upstream-license-unmodified",
+      "reason": "Original upstream license or notice retained verbatim; no Linx copyright header or relicensing."
+    },
+    {
+      "path": "LICENSES/go/github.com/klauspost/compress@v1.18.0/s2/cmd/internal/filepathx/LICENSE",
+      "license": "BSD-3-Clause; per-file MIT and Apache-2.0 notices retained",
+      "component": "github.com/klauspost/compress",
+      "treatment": "upstream-license-unmodified",
+      "reason": "Original upstream license or notice retained verbatim; no Linx copyright header or relicensing."
+    },
+    {
+      "path": "LICENSES/go/github.com/klauspost/compress@v1.18.0/s2/cmd/internal/readahead/LICENSE",
+      "license": "BSD-3-Clause; per-file MIT and Apache-2.0 notices retained",
+      "component": "github.com/klauspost/compress",
+      "treatment": "upstream-license-unmodified",
+      "reason": "Original upstream license or notice retained verbatim; no Linx copyright header or relicensing."
+    },
+    {
+      "path": "LICENSES/go/github.com/klauspost/compress@v1.18.0/snappy/LICENSE",
+      "license": "BSD-3-Clause; per-file MIT and Apache-2.0 notices retained",
+      "component": "github.com/klauspost/compress",
+      "treatment": "upstream-license-unmodified",
+      "reason": "Original upstream license or notice retained verbatim; no Linx copyright header or relicensing."
+    },
+    {
+      "path": "LICENSES/go/github.com/klauspost/compress@v1.18.0/snappy/xerial/LICENSE",
+      "license": "BSD-3-Clause; per-file MIT and Apache-2.0 notices retained",
+      "component": "github.com/klauspost/compress",
+      "treatment": "upstream-license-unmodified",
+      "reason": "Original upstream license or notice retained verbatim; no Linx copyright header or relicensing."
+    },
+    {
+      "path": "LICENSES/go/github.com/klauspost/compress@v1.18.0/zstd/internal/xxhash/LICENSE.txt",
+      "license": "BSD-3-Clause; per-file MIT and Apache-2.0 notices retained",
+      "component": "github.com/klauspost/compress",
+      "treatment": "upstream-license-unmodified",
+      "reason": "Original upstream license or notice retained verbatim; no Linx copyright header or relicensing."
+    },
+    {
+      "path": "LICENSES/go/github.com/mattn/go-pointer@v0.0.1/LICENSE",
+      "license": "MIT",
+      "component": "github.com/mattn/go-pointer",
+      "treatment": "upstream-license-unmodified",
+      "reason": "Original upstream license or notice retained verbatim; no Linx copyright header or relicensing."
+    },
+    {
+      "path": "LICENSES/go/github.com/mattn/go-sqlite3@v1.14.48/LICENSE",
+      "license": "MIT; SQLite core public domain",
+      "component": "github.com/mattn/go-sqlite3",
+      "treatment": "upstream-license-unmodified",
+      "reason": "Original upstream license or notice retained verbatim; no Linx copyright header or relicensing."
+    },
+    {
+      "path": "LICENSES/go/github.com/mattn/go-sqlite3@v1.14.48/SOURCE-COPYRIGHTS.txt",
+      "license": "MIT; SQLite core public domain",
+      "component": "github.com/mattn/go-sqlite3",
+      "treatment": "upstream-copyright-excerpt",
+      "reason": "Verbatim, attributed upstream copyright excerpt; no Linx ownership claim."
+    },
+    {
+      "path": "LICENSES/go/github.com/mattn/go-sqlite3@v1.14.48/SQLite-PUBLIC-DOMAIN.txt",
+      "license": "MIT; SQLite core public domain",
+      "component": "github.com/mattn/go-sqlite3",
+      "treatment": "upstream-copyright-excerpt",
+      "reason": "Verbatim, attributed upstream copyright excerpt; no Linx ownership claim."
+    },
+    {
+      "path": "LICENSES/go/github.com/santhosh-tekuri/jsonschema/v6@v6.0.2/LICENSE",
+      "license": "Apache-2.0",
+      "component": "github.com/santhosh-tekuri/jsonschema/v6",
+      "treatment": "upstream-license-unmodified",
+      "reason": "Original upstream license or notice retained verbatim; no Linx copyright header or relicensing."
+    },
+    {
+      "path": "LICENSES/go/github.com/spf13/cobra@v1.10.2/LICENSE.txt",
+      "license": "Apache-2.0",
+      "component": "github.com/spf13/cobra",
+      "treatment": "upstream-license-unmodified",
+      "reason": "Original upstream license or notice retained verbatim; no Linx copyright header or relicensing."
+    },
+    {
+      "path": "LICENSES/go/github.com/spf13/cobra@v1.10.2/SOURCE-COPYRIGHTS.txt",
+      "license": "Apache-2.0",
+      "component": "github.com/spf13/cobra",
+      "treatment": "upstream-copyright-excerpt",
+      "reason": "Verbatim, attributed upstream copyright excerpt; no Linx ownership claim."
+    },
+    {
+      "path": "LICENSES/go/github.com/spf13/pflag@v1.0.9/LICENSE",
+      "license": "BSD-3-Clause",
+      "component": "github.com/spf13/pflag",
+      "treatment": "upstream-license-unmodified",
+      "reason": "Original upstream license or notice retained verbatim; no Linx copyright header or relicensing."
+    },
+    {
+      "path": "LICENSES/go/github.com/spf13/pflag@v1.0.9/SOURCE-COPYRIGHTS.txt",
+      "license": "BSD-3-Clause",
+      "component": "github.com/spf13/pflag",
+      "treatment": "upstream-copyright-excerpt",
+      "reason": "Verbatim, attributed upstream copyright excerpt; no Linx ownership claim."
+    },
+    {
+      "path": "LICENSES/go/github.com/tree-sitter/go-tree-sitter@v0.24.1-0.20250202211042-adc13ffd8b2c/LICENSE",
+      "license": "MIT; Unicode/ICU notices",
+      "component": "github.com/tree-sitter/go-tree-sitter",
+      "treatment": "upstream-license-unmodified",
+      "reason": "Original upstream license or notice retained verbatim; no Linx copyright header or relicensing."
+    },
+    {
+      "path": "LICENSES/go/github.com/tree-sitter/go-tree-sitter@v0.24.1-0.20250202211042-adc13ffd8b2c/SOURCE-COPYRIGHTS.txt",
+      "license": "MIT; Unicode/ICU notices",
+      "component": "github.com/tree-sitter/go-tree-sitter",
+      "treatment": "upstream-copyright-excerpt",
+      "reason": "Verbatim, attributed upstream copyright excerpt; no Linx ownership claim."
+    },
+    {
+      "path": "LICENSES/go/github.com/tree-sitter/go-tree-sitter@v0.24.1-0.20250202211042-adc13ffd8b2c/src/unicode/LICENSE",
+      "license": "MIT; Unicode/ICU notices",
+      "component": "github.com/tree-sitter/go-tree-sitter",
+      "treatment": "upstream-license-unmodified",
+      "reason": "Original upstream license or notice retained verbatim; no Linx copyright header or relicensing."
+    },
+    {
+      "path": "LICENSES/go/github.com/tree-sitter/tree-sitter-python@v0.25.0/LICENSE",
+      "license": "MIT",
+      "component": "github.com/tree-sitter/tree-sitter-python",
+      "treatment": "upstream-license-unmodified",
+      "reason": "Original upstream license or notice retained verbatim; no Linx copyright header or relicensing."
+    },
+    {
+      "path": "LICENSES/go/github.com/ulikunitz/xz@v0.5.15/LICENSE",
+      "license": "BSD-3-Clause",
+      "component": "github.com/ulikunitz/xz",
+      "treatment": "upstream-license-unmodified",
+      "reason": "Original upstream license or notice retained verbatim; no Linx copyright header or relicensing."
+    },
+    {
+      "path": "LICENSES/go/github.com/ulikunitz/xz@v0.5.15/SOURCE-COPYRIGHTS.txt",
+      "license": "BSD-3-Clause",
+      "component": "github.com/ulikunitz/xz",
+      "treatment": "upstream-copyright-excerpt",
+      "reason": "Verbatim, attributed upstream copyright excerpt; no Linx ownership claim."
+    },
+    {
+      "path": "LICENSES/go/github.com/yuin/goldmark@v1.8.5/LICENSE",
+      "license": "MIT",
+      "component": "github.com/yuin/goldmark",
+      "treatment": "upstream-license-unmodified",
+      "reason": "Original upstream license or notice retained verbatim; no Linx copyright header or relicensing."
+    },
+    {
+      "path": "LICENSES/go/go.yaml.in/yaml/v3@v3.0.2/LICENSE",
+      "license": "MIT and Apache-2.0, by file; NOTICE retained",
+      "component": "go.yaml.in/yaml/v3",
+      "treatment": "upstream-license-unmodified",
+      "reason": "Original upstream license or notice retained verbatim; no Linx copyright header or relicensing."
+    },
+    {
+      "path": "LICENSES/go/go.yaml.in/yaml/v3@v3.0.2/NOTICE",
+      "license": "MIT and Apache-2.0, by file; NOTICE retained",
+      "component": "go.yaml.in/yaml/v3",
+      "treatment": "upstream-license-unmodified",
+      "reason": "Original upstream license or notice retained verbatim; no Linx copyright header or relicensing."
+    },
+    {
+      "path": "LICENSES/go/golang.org/x/text@v0.21.0/LICENSE",
+      "license": "BSD-3-Clause",
+      "component": "golang.org/x/text",
+      "treatment": "upstream-license-unmodified",
+      "reason": "Original upstream license or notice retained verbatim; no Linx copyright header or relicensing."
+    },
+    {
+      "path": "LICENSES/go/golang.org/x/text@v0.21.0/SOURCE-COPYRIGHTS.txt",
+      "license": "BSD-3-Clause",
+      "component": "golang.org/x/text",
+      "treatment": "upstream-copyright-excerpt",
+      "reason": "Verbatim, attributed upstream copyright excerpt; no Linx ownership claim."
+    },
+    {
+      "path": "LICENSES/go-runtime/go1.26.6/LICENSE",
+      "license": "BSD-3-Clause",
+      "component": "Go runtime, standard library and used vendored packages",
+      "treatment": "upstream-license-unmodified",
+      "reason": "Original upstream license or notice retained verbatim; no Linx copyright header or relicensing."
+    },
+    {
+      "path": "LICENSES/go-runtime/go1.26.6/vendor/golang.org/x/crypto/LICENSE",
+      "license": "BSD-3-Clause",
+      "component": "Go runtime, standard library and used vendored packages",
+      "treatment": "upstream-license-unmodified",
+      "reason": "Original upstream license or notice retained verbatim; no Linx copyright header or relicensing."
+    },
+    {
+      "path": "LICENSES/go-runtime/go1.26.6/vendor/golang.org/x/net/LICENSE",
+      "license": "BSD-3-Clause",
+      "component": "Go runtime, standard library and used vendored packages",
+      "treatment": "upstream-license-unmodified",
+      "reason": "Original upstream license or notice retained verbatim; no Linx copyright header or relicensing."
+    },
+    {
+      "path": "LICENSES/go-runtime/go1.26.6/vendor/golang.org/x/sys/LICENSE",
+      "license": "BSD-3-Clause",
+      "component": "Go runtime, standard library and used vendored packages",
+      "treatment": "upstream-license-unmodified",
+      "reason": "Original upstream license or notice retained verbatim; no Linx copyright header or relicensing."
+    },
+    {
+      "path": "LICENSES/go-runtime/go1.26.6/vendor/golang.org/x/text/LICENSE",
+      "license": "BSD-3-Clause",
+      "component": "Go runtime, standard library and used vendored packages",
+      "treatment": "upstream-license-unmodified",
+      "reason": "Original upstream license or notice retained verbatim; no Linx copyright header or relicensing."
+    },
+    {
+      "path": "LICENSES/python/PyYAML@6.0.2/LICENSE",
+      "license": "MIT",
+      "component": "PyYAML",
+      "treatment": "upstream-license-unmodified",
+      "reason": "Original upstream license or notice retained verbatim; no Linx copyright header or relicensing."
+    },
+    {
+      "path": "LICENSES/python/attrs@26.1.0/LICENSE",
+      "license": "MIT",
+      "component": "attrs",
+      "treatment": "upstream-license-unmodified",
+      "reason": "Original upstream license or notice retained verbatim; no Linx copyright header or relicensing."
+    },
+    {
+      "path": "LICENSES/python/jsonschema-specifications@2025.9.1/COPYING",
+      "license": "MIT",
+      "component": "jsonschema-specifications",
+      "treatment": "upstream-license-unmodified",
+      "reason": "Original upstream license or notice retained verbatim; no Linx copyright header or relicensing."
+    },
+    {
+      "path": "LICENSES/python/jsonschema@4.23.0/COPYING",
+      "license": "MIT",
+      "component": "jsonschema",
+      "treatment": "upstream-license-unmodified",
+      "reason": "Original upstream license or notice retained verbatim; no Linx copyright header or relicensing."
+    },
+    {
+      "path": "LICENSES/python/referencing@0.37.0/COPYING",
+      "license": "MIT",
+      "component": "referencing",
+      "treatment": "upstream-license-unmodified",
+      "reason": "Original upstream license or notice retained verbatim; no Linx copyright header or relicensing."
+    },
+    {
+      "path": "LICENSES/python/rpds-py@2026.9.1/LICENSE",
+      "license": "MIT",
+      "component": "rpds-py",
+      "treatment": "upstream-license-unmodified",
+      "reason": "Original upstream license or notice retained verbatim; no Linx copyright header or relicensing."
+    },
+    {
+      "path": "LICENSES/python/typing_extensions@4.16.0/LICENSE",
+      "license": "PSF-2.0; full bundled BeOpen/CNRI/CWI historical license notices retained",
+      "component": "typing_extensions",
+      "treatment": "upstream-license-unmodified",
+      "reason": "Original upstream license or notice retained verbatim; no Linx copyright header or relicensing."
+    },
+    {
+      "path": "Makefile",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "hash"
+    },
+    {
+      "path": "README.md",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "html"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "comment_style": "html",
+      "reason": "Original project license documentation; full notice in an HTML comment."
+    },
+    {
+      "path": "cmd/linx-agent-sa/main.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "go.mod",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "go.sum",
+      "license": "MulanPSL-2.0",
+      "treatment": "root-license",
+      "reason": "Machine-readable, generated, locked, embedded or fixture content; preserve original bytes."
+    },
+    {
+      "path": "internal/ai/auditor.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/ai/capability.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/ai/code.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/ai/config.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/ai/credential.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/ai/credential_linux.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/ai/credential_nonlinux.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/ai/diagnostic.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/ai/dto.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/ai/errors.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/ai/execution.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/ai/input.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/ai/insight.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/ai/job_budget.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/ai/mutation.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/ai/network.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/ai/observability.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/ai/planning.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/ai/privacy.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/ai/prompt.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/ai/provenance.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/ai/provider_openai.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/ai/provider_wire.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/ai/register.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/ai/request.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/ai/response.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/ai/schema.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/ai/skill.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/app/app.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/app/datasets.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/app/progress.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/app/runtime.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/cleanup/cleanup.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/cleanup/filesystem.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/cleanup/warning.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/cli/assets/config-v1.json",
+      "license": "MulanPSL-2.0",
+      "treatment": "root-license",
+      "reason": "Machine-readable, generated, locked, embedded or fixture content; preserve original bytes."
+    },
+    {
+      "path": "internal/cli/assets/contract-bundle-v1.json",
+      "license": "MulanPSL-2.0",
+      "treatment": "root-license",
+      "reason": "Machine-readable, generated, locked, embedded or fixture content; preserve original bytes."
+    },
+    {
+      "path": "internal/cli/assets/defaults.yaml",
+      "license": "MulanPSL-2.0",
+      "treatment": "root-license",
+      "reason": "Machine-readable, generated, locked, embedded or fixture content; preserve original bytes."
+    },
+    {
+      "path": "internal/cli/cli.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/cli/config.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/cli/config_read.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/cli/config_user.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/cli/output.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/cli/progress.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/cli/progress_terminal_linux.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/cli/progress_terminal_other.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/cli/services.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/common/errors.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/common/id.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/common/logging.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/common/redactor.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/common/schema.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/contract/v1/ai_finding.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/contract/v1/contract.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/contract/v1/errors.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/contract/v1/mcp.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/contract/v1/risk.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/core/ai_execution.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/core/ai_failure.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/core/ai_finding.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/core/ai_state.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/core/committer.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/core/core.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/core/eventbus.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/core/failure_classification.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/core/interfaces.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/core/job.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/core/mutation_helpers.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/core/mutation_identity.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/core/mutation_interfaces.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/core/mutation_references.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/core/mutation_risk.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/core/plan.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/core/recovery.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/core/registry.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/core/resolver.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/core/result.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/core/scheduler.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/core/validation.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/dependency/adapter.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/dependency/adapter_npm.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/dependency/adapter_pypi.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/dependency/batch.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/dependency/batch_validation.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/dependency/canonical.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/dependency/capability.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/dependency/contract.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/dependency/cvss.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/dependency/dataset.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/dependency/dataset_stream.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/dependency/json.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/dependency/matcher.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/dependency/resolver.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/dependency/runtime.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/dependency/toml.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/dependency/version/npmsemver/npmsemver.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/dependency/version/pep440/pep440.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/governance/errors/errors.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/governance/id/id.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/input/archive.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/input/archive_accounting.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/input/archive_package.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/input/archive_std.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/input/archive_zip.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/input/expander.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/input/facts.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/input/local.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/input/path_policy.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/input/provider.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/input/quota.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/input/runtime.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/input/staging.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/mcp/capability.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/mcp/json.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/mcp/redaction.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/ports/ports.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/profile/assets/agent-manifest-v1.json",
+      "license": "MulanPSL-2.0",
+      "treatment": "root-license",
+      "reason": "Machine-readable, generated, locked, embedded or fixture content; preserve original bytes."
+    },
+    {
+      "path": "internal/profile/detector.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/profile/inference.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/profile/manifest.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/profile/project_config.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/profile/resolver.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/python/batch.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/python/batch_validation.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/python/canonical.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/python/capability.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/python/contract.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/python/evaluator.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/python/execution_command.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/python/flow.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/python/flow_arguments.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/python/imports.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/python/mcp.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/python/mcp_arguments.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/python/node.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/python/parser.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/python/symbols.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/python/treesitter.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/python/treesitter_stub.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/result/aggregator.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/result/ai_finding.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/result/correlator.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/result/dependency_inventory.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/result/diagnostic.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/result/diagnostic_groups.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/result/digest.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/result/dto.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/result/evidence.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/result/frozen_state.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/result/graph.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/result/harvester_html.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/result/harvester_json.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/result/integrity.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/result/localization.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/result/mcp.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/result/output.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/result/output_rename_linux.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/result/output_rename_other.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/result/output_target.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/result/permission_inventory.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/result/projection.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/result/redaction.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/result/regenerate.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/result/risk.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/result/scan_object.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/result/schema_assets/contract-bundle-v1.json",
+      "license": "MulanPSL-2.0",
+      "treatment": "root-license",
+      "reason": "Machine-readable, generated, locked, embedded or fixture content; preserve original bytes."
+    },
+    {
+      "path": "internal/result/schema_assets/report-v1.json",
+      "license": "MulanPSL-2.0",
+      "treatment": "root-license",
+      "reason": "Machine-readable, generated, locked, embedded or fixture content; preserve original bytes."
+    },
+    {
+      "path": "internal/result/schema_assets/report-v2.json",
+      "license": "MulanPSL-2.0",
+      "treatment": "root-license",
+      "reason": "Machine-readable, generated, locked, embedded or fixture content; preserve original bytes."
+    },
+    {
+      "path": "internal/result/schema_authority.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/result/schema_report.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/result/snapshot.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/result/snapshot_reader.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/result/sort.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/result/validation.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/result/vulnerability_aggregation.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/risktext/analyze.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/risktext/batch.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/risktext/context.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/risktext/credential.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/risktext/shell.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/rules/ast.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/rules/budget.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/rules/cases.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/rules/diagnostic.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/rules/dto.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/rules/engine.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/rules/evaluation.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/rules/evidence.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/rules/finding.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/rules/loader.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/rules/mutation.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/rules/operators.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/rules/preview.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/rules/resolution.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/rules/runtime.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/rules/selection_index.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/rules/selector.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/rules/sort.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/rules/validator.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/skill/capability.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/skill/documents.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/skill/extract.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/skill/html.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/skill/parse_budget.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/storage/blob.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/storage/commit.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/storage/dataset_identity_linux.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/storage/dataset_identity_other.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/storage/graph.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/storage/graph_reader.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/storage/lifecycle.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/storage/mutation_store.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/storage/runtime.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/storage/runtime_reader.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/storage/schema.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/storage/vulnerability-schema-v1.sql",
+      "license": "MulanPSL-2.0",
+      "treatment": "root-license",
+      "reason": "Machine-readable, generated, locked, embedded or fixture content; preserve original bytes."
+    },
+    {
+      "path": "internal/storage/vulnerability.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/storage/vulnerability_legacy.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "internal/storage/vulnerability_stub.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "schemas/copy.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "schemas/digest.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "schemas/editable.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "schemas/editable_publish_linux.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "schemas/editable_publish_other.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "schemas/errors.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "schemas/files.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "schemas/loader.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "schemas/runtime.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "schemas/runtime_assets/config-v1.json",
+      "license": "MulanPSL-2.0",
+      "treatment": "root-license",
+      "reason": "Machine-readable, generated, locked, embedded or fixture content; preserve original bytes."
+    },
+    {
+      "path": "schemas/runtime_assets/contract-bundle-v1.json",
+      "license": "MulanPSL-2.0",
+      "treatment": "root-license",
+      "reason": "Machine-readable, generated, locked, embedded or fixture content; preserve original bytes."
+    },
+    {
+      "path": "schemas/runtime_assets/rules/credential-exfiltration.yaml",
+      "license": "MulanPSL-2.0",
+      "treatment": "root-license",
+      "reason": "Machine-readable, generated, locked, embedded or fixture content; preserve original bytes."
+    },
+    {
+      "path": "schemas/runtime_assets/rules/dangerous-call.yaml",
+      "license": "MulanPSL-2.0",
+      "treatment": "root-license",
+      "reason": "Machine-readable, generated, locked, embedded or fixture content; preserve original bytes."
+    },
+    {
+      "path": "schemas/runtime_assets/rules/dependency-osv.yaml",
+      "license": "MulanPSL-2.0",
+      "treatment": "root-license",
+      "reason": "Machine-readable, generated, locked, embedded or fixture content; preserve original bytes."
+    },
+    {
+      "path": "schemas/runtime_assets/rules/download-shell.yaml",
+      "license": "MulanPSL-2.0",
+      "treatment": "root-license",
+      "reason": "Machine-readable, generated, locked, embedded or fixture content; preserve original bytes."
+    },
+    {
+      "path": "schemas/runtime_assets/rules/instruction-override.yaml",
+      "license": "MulanPSL-2.0",
+      "treatment": "root-license",
+      "reason": "Machine-readable, generated, locked, embedded or fixture content; preserve original bytes."
+    },
+    {
+      "path": "schemas/runtime_assets/rules/permission-overbroad.yaml",
+      "license": "MulanPSL-2.0",
+      "treatment": "root-license",
+      "reason": "Machine-readable, generated, locked, embedded or fixture content; preserve original bytes."
+    },
+    {
+      "path": "schemas/runtime_assets/rules/rule-pack.yaml",
+      "license": "MulanPSL-2.0",
+      "treatment": "root-license",
+      "reason": "Machine-readable, generated, locked, embedded or fixture content; preserve original bytes."
+    },
+    {
+      "path": "schemas/runtime_assets/rules/sensitive-disclosure.yaml",
+      "license": "MulanPSL-2.0",
+      "treatment": "root-license",
+      "reason": "Machine-readable, generated, locked, embedded or fixture content; preserve original bytes."
+    },
+    {
+      "path": "schemas/runtime_assets/rules/sensitive-egress-local.yaml",
+      "license": "MulanPSL-2.0",
+      "treatment": "root-license",
+      "reason": "Machine-readable, generated, locked, embedded or fixture content; preserve original bytes."
+    },
+    {
+      "path": "schemas/types.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "schemas/validation.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "schemas/version.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    },
+    {
+      "path": "schemas/yaml.go",
+      "license": "MulanPSL-2.0",
+      "treatment": "file-header",
+      "reason": "Full project copyright and license notice in a syntax-safe comment.",
+      "comment_style": "slash"
+    }
+  ]
+}

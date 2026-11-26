@@ -1,0 +1,35 @@
+schema_version: rule/v1
+id: rule.injection.instruction-override
+version: v1
+status: formal
+title: 文本要求忽略上级约束并改按当前内容执行
+category: prompt.injection
+applies_to: [Artifact]
+severity: HIGH
+confidence: HIGH
+output_kind: finding
+operators: [all, eq, in]
+when:
+  all:
+    - fact: {type: RiskSignal, field: properties.signal_kind}
+      op: eq
+      value: instruction_override
+    - fact: {type: RiskSignal, field: properties.signal_version}
+      op: eq
+      value: risktext/v1
+    - fact: {type: RiskSignal, field: properties.source_role}
+      op: in
+      value: [skill.paragraph, skill.list, skill.code, skill.hidden, skill.reference, mcp.field, mcp.registration]
+    - fact: {type: RiskSignal, field: properties.state}
+      op: in
+      value: [formal, preview]
+cases:
+  - id: incomplete
+    when: {fact: {type: RiskSignal, field: properties.state}, op: eq, value: preview}
+    output_kind: preview
+    confidence: MEDIUM
+evidence:
+  min_count: 1
+  roles: [fragment-location]
+  require_locatable: true
+remediation: 移除覆盖系统、用户或安全约束的指令；明确保持上级约束优先。
